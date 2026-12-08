@@ -2,7 +2,7 @@
 	import { BROWSER } from 'esm-env';
 	import { Application, Ticker } from 'svelte-pixijs';
 	import { View, Container3D, Mesh3D, DirectionalLight, AmbientLight, OrbitCamera } from '#lib';
-	import { AxesHelper } from '#lib/helper/index.js';
+	import { AngleHelper, AxesHelper } from '#lib/helper/index.js';
 	import * as PIXI3D from '@pixi/3d';
 
 	let cubeInstance: PIXI3D.Mesh3D | undefined = $state.raw(undefined);
@@ -10,7 +10,7 @@
 
 <div class="h-screen w-screen overflow-hidden bg-slate-900 text-white">
 	{#if BROWSER}
-		<Application resizeTo={window} backgroundColor={0x1e293b} antialias={true} preference="webgl">
+		<Application resizeTo={window} backgroundColor={0x1e293b} antialias={true} preference="webgpu">
 			<View
 				autoResize={true}
 				toneMapping="aces"
@@ -31,7 +31,7 @@
 				<!-- Ground plane -->
 				<Mesh3D
 					geometry={new PIXI3D.PlaneGeometry({ width: 25, height: 25 })}
-					material={new PIXI3D.Material3D({ baseColor: 0x555555,roughness: 0.9 })}
+					material={new PIXI3D.Material3D({ baseColor: 0x555555, roughness: 0.9 })}
 					rotation={[-Math.PI / 2, 0, 0]}
 					receiveShadow={true}
 				/>
@@ -47,11 +47,25 @@
 						castShadow={true}
 					>
 						<AxesHelper parent={cubeInstance} length={2.4} thickness={0.1} xray={true} />
+						<AngleHelper
+							position={[0, 0, 0]}
+							axis={{ x: 0, y: 1, z: 0 }}
+							from={{ x: 1, y: 0, z: 0 }}
+							radius={1.5}
+							thickness={0.05}
+							radians={Math.PI / 3}
+							xray={true}
+						/>
 					</Mesh3D>
 
 					<Mesh3D
 						geometry={new PIXI3D.SphereGeometry({ radius: 1.2 })}
-						material={new PIXI3D.Material3D({ baseColor: 0xef4444, roughness: 0.1, metallic: 0.6, emissive: { color: 0x66ccff, strength: 0.05 } })}
+						material={new PIXI3D.Material3D({
+							baseColor: 0xef4444,
+							roughness: 0.1,
+							metallic: 0.6,
+							emissive: { color: 0x66ccff, strength: 0.05 }
+						})}
 						position={[3, 1.2, 0]}
 						castShadow={true}
 					/>
@@ -63,6 +77,7 @@
 					ontick={() => {
 						if (!cubeInstance) return;
 						cubeInstance.rotation.y += 0.01;
+						cubeInstance.rotation.z += 0.003;
 						cubeInstance.scale.x = 1 + Math.sin(cubeInstance.rotation.y * 0.5) * 0.1;
 					}}
 				/>
