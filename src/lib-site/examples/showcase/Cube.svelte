@@ -19,8 +19,9 @@
 	bind:instance={cubeInstance}
 	geometry={new PIXI3D.CubeGeometry({ width: 2, height: 2, depth: 2 })}
 	material={new PIXI3D.Material3D({ baseColor: 0x3b82f6, roughness: 0.3, metallic: 0.2 })}
-	position={[-3, 3, 0]}
-	rotation={[0, Math.PI / 1, 0]}
+	position={[-6, 1, -2]}
+	
+	angle={[0, 45, 0]}
 	scale={[1, 1, 1]}
 	castShadow={true}
 >

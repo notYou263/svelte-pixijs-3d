@@ -12,6 +12,7 @@
     material?: PIXI3D.Material3D;
     position?: Vector3Like;
     rotation?: Vector3Like;
+    angle?: Vector3Like;
     scale?: Vector3Like;
     castShadow?: boolean;
     receiveShadow?: boolean;
@@ -30,6 +31,7 @@
     material,
     position,
     rotation,
+    angle,
     scale,
     castShadow,
     receiveShadow,
@@ -54,6 +56,7 @@
         });
       if (position !== undefined && mesh.position) parseVector3(position, mesh.position);
       if (rotation !== undefined && mesh.rotation) parseVector3(rotation, mesh.rotation);
+      if (angle !== undefined && mesh.angle) parseVector3(angle, mesh.angle);
       if (scale !== undefined && mesh.scale) parseVector3(scale, mesh.scale);
       return mesh;
     }
@@ -80,6 +83,7 @@
   $effect(() => applyProp('material', material));
   $effect(() => applyProp('position', position));
   $effect(() => applyProp('rotation', rotation));
+  $effect(() => applyProp('angle', angle));
   $effect(() => applyProp('scale', scale));
   $effect(() => applyProp('castShadow', castShadow));
   $effect(() => applyProp('receiveShadow', receiveShadow));

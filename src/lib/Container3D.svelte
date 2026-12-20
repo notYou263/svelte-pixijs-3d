@@ -10,6 +10,7 @@
     instance?: PIXI3D.Container3D;
     position?: Vector3Like;
     rotation?: Vector3Like;
+    angle?: Vector3Like;
     scale?: Vector3Like;
     visible?: boolean;
     name?: string;
@@ -22,6 +23,7 @@
     instance: instanceProp = $bindable(),
     position,
     rotation,
+    angle,
     scale,
     visible,
     name,
@@ -34,6 +36,7 @@
     const c = instanceProp ?? new PIXI3D.Container3D();
     if (position !== undefined && c.position) parseVector3(position, c.position);
     if (rotation !== undefined && c.rotation) parseVector3(rotation, c.rotation);
+    if (angle !== undefined && c.angle) parseVector3(angle, c.angle);
     if (scale !== undefined && c.scale) parseVector3(scale, c.scale);
     return c;
   });
@@ -57,6 +60,7 @@
 
   $effect(() => applyProp('position', position));
   $effect(() => applyProp('rotation', rotation));
+  $effect(() => applyProp('angle', angle));
   $effect(() => applyProp('scale', scale));
   $effect(() => applyProp('visible', visible));
   $effect(() => applyProp('name', name));

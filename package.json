@@ -1,6 +1,6 @@
 {
 	"name": "svelte-pixijs-3d",
-	"version": "0.0.1",
+	"version": "0.0.21",
 	"keywords": [
 		"svelte"
 	],
@@ -71,10 +71,10 @@
 	},
 	"peerDependencies": {
 		"svelte": "^5.0.0",
-		"svelte-pixijs": "^0.0.6"
+		"svelte-pixijs": "file:../svelte-pixijs"
 	},
 	"dependencies": {
-		"@pixi/3d": "^0.1.0",
-		"pixi.js": "^8.23.0"
+		"@pixi/3d": "^0.2.0",
+		"pixi.js": "^8.24.0"
 	}
 }

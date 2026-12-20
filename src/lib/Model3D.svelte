@@ -11,6 +11,7 @@
     source?: Scene3DSource;
     position?: Vector3Like;
     rotation?: Vector3Like;
+    angle?: Vector3Like;
     scale?: Vector3Like;
     castShadow?: boolean;
     receiveShadow?: boolean;
@@ -26,6 +27,7 @@
     source,
     position,
     rotation,
+    angle,
     scale,
     castShadow,
     receiveShadow,
@@ -41,6 +43,9 @@
       instanceProp ??
       new PIXI3D.Model3D({
         source: source!,
+        angle,
+        rotation,
+        position,
       })
   );
   if (instanceProp === undefined) instanceProp = instance;
@@ -62,6 +67,7 @@
   $effect(() => applyProp('source', source));
   $effect(() => applyProp('position', position));
   $effect(() => applyProp('rotation', rotation));
+  $effect(() => applyProp('angle', angle));
   $effect(() => applyProp('scale', scale));
   $effect(() => applyProp('castShadow', castShadow));
   $effect(() => applyProp('receiveShadow', receiveShadow));

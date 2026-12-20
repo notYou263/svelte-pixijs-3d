@@ -44,7 +44,7 @@ export function applyProp<T>(instance: any, prop: string | null, value: any, app
 
   // Handle Vector3 / position / rotation / scale objects
   if (
-    (prop === 'position' || prop === 'rotation' || prop === 'scale' || prop === 'pivot') &&
+    (prop === 'position' || prop === 'rotation' || prop === 'angle' || prop === 'scale' || prop === 'pivot') &&
     (Array.isArray(value) || typeof value === 'number' || (value && typeof value === 'object'))
   ) {
     if (instanceValue && typeof instanceValue.set === 'function') {
